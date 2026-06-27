@@ -1,47 +1,163 @@
-<h1>Weather App GUI</h1>
-<h2>Introduction</h2>
-<p>
-    The Weather App is a Java-based application that provides users with real-time weather information for a specified location. It fetches weather data from an external API and displays it in a graphical user interface (GUI). Users can enter a location, and the app retrieves and 
-    presents weather details, including temperature, weather condition, humidity, and wind speed. This documentation outlines the project's architecture, technologies used, and the functionality of each class within the application.
-</p>
-
-<p>
-    You can check out the full tutorial where I will guide and you and explain the steps in this YouTube video: <a href="https://www.youtube.com/watch?v=8ZcEYv2ezWc">link</a>
-</p>
+<h1 align="center">Weather App GUI</h1>
 
 <p align="center">
-    <img src="https://github.com/curadProgrammer/WeatherAppGUI-Java/blob/main/Screenshot_15.png?raw=true" align="center">
+A Java Swing application that provides real-time weather information using the Open-Meteo API.
 </p>
 
-<h2>Technologies Used</h2>
+<!-- <p align="center">
+    <img src="Screenshot_15.png" width="700">
+</p> -->
+
+<hr>
+
+<h2>Introduction</h2>
+
 <p>
-    The Weather App utilizes the following technologies and libraries:
+Weather App GUI is a desktop application developed using Java Swing that allows users to search for any city and view its current weather conditions in real time. The application integrates with the Open-Meteo Geocoding API and Open-Meteo Weather API to retrieve live weather information and display it through a graphical user interface.
 </p>
+
+<p>
+The application displays:
+</p>
+
 <ul>
-  <li>Java 18</li>
-  <li><a href="https://code.google.com/archive/p/json-simple/downloads">JSON Simple</a> - Used to parse and read through JSON data</li>
-  <li><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.net/java/net/HttpURLConnection.html">HTTPURLConnection</a>: Java's built-in library for making HTTP requests to fetch data from external APIs.</li>
+<li>Current Temperature</li>
+<li>Weather Condition</li>
+<li>Humidity</li>
+<li>Wind Speed</li>
 </ul>
 
-<h2>Class Summaries</h2>
+<hr>
 
-<h3>3.1. AppLauncher</h3>
+<h2>Features</h2>
+
+<ul>
+<li>Real-time weather information</li>
+<li>Search weather by city name</li>
+<li>User-friendly Java Swing interface</li>
+<li>Weather icons based on current weather conditions</li>
+<li>Displays temperature, humidity, and wind speed</li>
+<li>Uses Open-Meteo APIs without requiring an API key</li>
+</ul>
+
+<hr>
+
+<h2>Technologies Used</h2>
+
+<ul>
+<li>Java 21 (Compatible with Java 18 or later)</li>
+<li>Java Swing</li>
+<li>HTTPURLConnection</li>
+<li>JSON Simple Library (json-simple-1.1.1)</li>
+<li>Open-Meteo Geocoding API</li>
+<li>Open-Meteo Weather API</li>
+<li>Eclipse IDE / IntelliJ IDEA</li>
+</ul>
+
+<hr>
+
+<h2>Project Structure</h2>
+
+<pre>
+WeatherAppGUI-Java-main
+│
+├── src
+│   ├── AppLauncher.java
+│   ├── WeatherApp.java
+│   ├── WeatherAppGui.java
+│   └── assets
+│
+├── lib
+│   └── json-simple-1.1.1.jar
+│
+├── Screenshot_15.png
+└── README.md
+</pre>
+
+<hr>
+
+<h2>Class Description</h2>
+
+<h3>AppLauncher.java</h3>
+
 <p>
-    <strong>Description:</strong> The AppLauncher class serves as the entry point for the Weather App. It initializes the GUI and displays the main application window.
+The entry point of the application. It launches the Weather App GUI using the Java Swing Event Dispatch Thread.
 </p>
 
-<h3>3.2. WeatherAppGui</h3>
+<h3>WeatherAppGui.java</h3>
+
 <p>
-    <strong>Description:</strong> The WeatherAppGui class represents the graphical user interface (GUI) of the Weather App. It is responsible for displaying weather information for a specified location.
-</p>
-<p>
-    <strong>Summary:</strong> This class handles the layout and display of GUI components, including text fields, labels, buttons, and images. It also implements the user interface for entering a location and updating the weather information based on user input.
+Responsible for designing the graphical user interface. It manages user interactions, accepts city names, displays weather information, and updates weather icons based on the retrieved data.
 </p>
 
-<h3>3.3. WeatherApp</h3>
+<h3>WeatherApp.java</h3>
+
 <p>
-    <strong>Description:</strong> The WeatherApp class contains the backend logic for fetching weather data from an external API. It retrieves geographic coordinates for a location, fetches weather data for that location, and provides methods to convert weather codes.
+Contains the application's backend logic. It communicates with the Open-Meteo APIs, retrieves geographical coordinates, fetches weather data, parses JSON responses, converts weather codes into readable weather conditions, and returns the processed data to the GUI.
 </p>
+
+<hr>
+
+<h2>APIs Used</h2>
+
+<ul>
+<li><strong>Open-Meteo Geocoding API</strong> – Converts city names into latitude and longitude coordinates.</li>
+<li><strong>Open-Meteo Weather API</strong> – Retrieves current weather information using latitude and longitude.</li>
+</ul>
+
+<hr>
+
+<h2>Prerequisites</h2>
+
+<ul>
+<li>Java JDK 18 or later (Recommended: JDK 21)</li>
+<li>Eclipse IDE or IntelliJ IDEA</li>
+<li>Internet connection</li>
+<li>json-simple-1.1.1.jar library</li>
+</ul>
+
+<hr>
+
+<h2>Installation</h2>
+
+<ol>
+<li>Clone the repository.</li>
+<li>Open the project in Eclipse or IntelliJ IDEA.</li>
+<li>Add <code>json-simple-1.1.1.jar</code> to the project's build path if it is not automatically detected.</li>
+<li>Run <strong>AppLauncher.java</strong>.</li>
+<li>Enter a city name and click the Search button to view the weather details.</li>
+</ol>
+
+<hr>
+
+<h2>Application Workflow</h2>
+
+<ol>
+<li>The user enters a city name.</li>
+<li>The Geocoding API retrieves the latitude and longitude of the city.</li>
+<li>The Weather API fetches the current weather information.</li>
+<li>The JSON response is parsed.</li>
+<li>The application displays the weather information in the GUI.</li>
+</ol>
+
+<hr>
+
+<h2>Future Enhancements</h2>
+
+<ul>
+<li>7-day weather forecast</li>
+<li>Hourly weather forecast</li>
+<li>Air Quality Index (AQI)</li>
+<li>Sunrise and sunset information</li>
+<li>Dark mode</li>
+<li>Favorite cities</li>
+<li>Automatic location detection</li>
+<li>Weather alerts</li>
+</ul>
+
+
+<h2>License</h2>
+
 <p>
-    <strong>Summary:</strong> This class encapsulates the core functionality of the Weather App. It includes methods to fetch weather data and location coordinates, convert weather codes into readable weather conditions, and manage API requests. This class acts as the bridge between the GUI and the external weather data source, ensuring that weather information is retrieved and displayed accurately.
+This project is developed for educational and learning purposes.
 </p>
